@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ouvrir Communauto</title>
+<!-- Alerte Flex 1.3 - page relais. Aucune donnee ne quitte le telephone :
+     l'adresse est apres le #, jamais envoyee au serveur. -->
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 32px 20px;
+         background: #111; color: #eee; text-align: center; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 24px; }
+  #adresse { font-size: 18px; margin: 0 0 28px; color: #fff; word-break: break-word; }
+  a.bouton { display: block; padding: 18px; border-radius: 14px; background: #7cb518;
+             color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+  p.aide { font-size: 14px; color: #999; margin-top: 24px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<h1>Alerte Flex</h1>
+<p id="adresse"></p>
+<a class="bouton" id="lien" href="#">Ouvrir Communauto</a>
+<p class="aide">Si l'appli ne s'ouvre pas toute seule, touche le bouton vert.</p>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  var adresse = params.get('a') || '';
+  var nom = params.get('n') || 'Communauto';
+  var url = 'shortcuts://run-shortcut?name=' + encodeURIComponent(nom) +
+            '&input=text&text=' + encodeURIComponent(adresse);
+  document.getElementById('adresse').textContent = adresse ? adresse : '(pas d\'adresse)';
+  document.getElementById('lien').setAttribute('href', url);
+  window.location.href = url;
+})();
+</script>
+</body>
+</html>
